@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DX — A New Era of Digitalization</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f3ee;
+    --violet: #5b3af7;
+    --violet-light: #c4b5fd;
+    --accent: #a855f7;
+    --muted: #6b6b7a;
+    --card-bg: #ffffff;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(245,243,238,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem;
+    letter-spacing: -0.03em; color: var(--ink); text-decoration: none;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--violet);
+    border-radius: 8px 8px 2px 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark::after { content: '/'; color: #fff; font-size: 1rem; font-weight: 800; }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color .2s; font-weight: 500; }
+  nav ul a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: #fff;
+    padding: 10px 22px; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--violet); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 140px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-blob {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(91,58,247,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  .hero-blob-2 {
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+    bottom: 0; left: -80px; pointer-events: none;
+    animation: drift 10s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift { to { transform: translate(30px, -20px) scale(1.05); } }
+
+  .hero-inner { max-width: 900px; text-align: center; position: relative; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; color: var(--muted);
+    margin-bottom: 40px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--violet); display: inline-block; }
+
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 1.0; letter-spacing: -0.04em;
+    animation: fadeUp .8s .1s ease both;
+  }
+  h1 .em { color: var(--violet); }
+  h1 .underline-wrap { position: relative; display: inline-block; }
+  h1 .underline-wrap::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 0; right: 0; height: 6px;
+    background: var(--violet-light); border-radius: 4px; z-index: -1;
+    transform: scaleX(0); transform-origin: left;
+    animation: lineIn 0.6s 0.7s ease forwards;
+  }
+  @keyframes lineIn { to { transform: scaleX(1); } }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 560px;
+    margin: 28px auto 0; line-height: 1.7; font-weight: 300;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; justify-content: center; margin-top: 44px;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 14px 32px; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { background: var(--violet); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(91,58,247,0.3); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    padding: 14px 32px; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    transition: border-color .2s, transform .15s;
+  }
+  .btn-ghost:hover { border-color: var(--violet); color: var(--violet); transform: translateY(-2px); }
+
+  .stats-row {
+    display: flex; gap: 0; justify-content: center; margin-top: 72px;
+    border: 1px solid var(--border); border-radius: 20px;
+    background: white; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    animation: fadeUp .8s .4s ease both;
+  }
+  .stat-item {
+    flex: 1; padding: 28px 32px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2rem; letter-spacing: -0.04em; color: var(--ink);
+  }
+  .stat-num .violet { color: var(--violet); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 48px; }
+  .section-tag {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--violet); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.7;
+    max-width: 520px; margin-top: 16px; font-weight: 300;
+  }
+
+  /* ── WHAT IS DX ── */
+  .about { background: var(--ink); color: white; }
+  .about .section-tag { color: var(--violet-light); }
+  .about .section-title { color: white; }
+  .about .section-sub { color: rgba(255,255,255,0.55); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; max-width: 1100px; margin: 60px auto 0;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 4/3;
+    background: rgba(255,255,255,0.04);
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px;
+  }
+  .mini-card {
+    background: rgba(255,255,255,0.07); border-radius: 12px;
+    padding: 20px 16px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background .2s;
+  }
+  .mini-card:hover { background: rgba(91,58,247,0.25); }
+  .mini-card-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; color: white; }
+  .mini-card-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .about-bullet { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px; }
+  .about-bullet-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(91,58,247,0.3); flex-shrink: 0;
+    display: grid; place-items: center; margin-top: 2px;
+  }
+  .about-bullet-icon svg { width: 14px; height: 14px; stroke: var(--violet-light); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .about-bullet-text h4 { font-size: 0.95rem; font-weight: 600; color: white; margin-bottom: 4px; }
+  .about-bullet-text p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; font-weight: 300; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--paper); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 1100px; margin: 60px auto 0;
+  }
+  .service-card {
+    background: white; border-radius: 20px;
+    padding: 36px 28px;
+    border: 1px solid var(--border);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.09);
+    border-color: rgba(91,58,247,0.2);
+  }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(91,58,247,0.08);
+    display: grid; place-items: center; margin-bottom: 22px;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--violet); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* ── VALUES ── */
+  .values { background: white; }
+  .values-inner { max-width: 1100px; margin: 0 auto; }
+  .values-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .value-card {
+    border-radius: 20px; padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: transform .25s;
+  }
+  .value-card:hover { transform: translateY(-4px); }
+  .value-card:nth-child(1) { background: var(--ink); color: white; }
+  .value-card:nth-child(2) { background: rgba(91,58,247,0.07); }
+  .value-card:nth-child(3) { background: rgba(168,85,247,0.07); }
+  .value-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 4rem; line-height: 1;
+    opacity: 0.08; position: absolute; top: 20px; right: 24px;
+    letter-spacing: -0.06em;
+  }
+  .value-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .value-card:nth-child(1) h3 { color: white; }
+  .value-card p { font-size: 0.9rem; line-height: 1.65; font-weight: 300; }
+  .value-card:nth-child(1) p { color: rgba(255,255,255,0.6); }
+  .value-card:nth-child(1) .value-num { opacity: 0.1; color: white; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--paper); }
+  .pricing-inner { max-width: 1100px; margin: 0 auto; }
+  .pricing-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+  .pricing-header .section-sub { margin: 16px auto 0; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan-card {
+    background: white; border-radius: 24px;
+    padding: 40px 32px; border: 1.5px solid var(--border);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .plan-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+  .plan-card.featured { background: var(--ink); border-color: var(--ink); }
+  .plan-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--violet); color: white;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 4px 14px; border-radius: 100px;
+  }
+  .plan-name {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .plan-card.featured .plan-name { color: rgba(255,255,255,0.5); }
+  .plan-price {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 2.2rem; letter-spacing: -0.04em; margin-bottom: 4px;
+  }
+  .plan-card.featured .plan-price { color: white; }
+  .plan-period { font-size: 0.82rem; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+  .plan-card.featured .plan-period { color: rgba(255,255,255,0.4); }
+  .plan-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+  .plan-card.featured .plan-divider { background: rgba(255,255,255,0.1); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .plan-features li { display: flex; gap: 10px; align-items: center; font-size: 0.88rem; font-weight: 300; }
+  .plan-card.featured .plan-features li { color: rgba(255,255,255,0.75); }
+  .plan-features li::before {
+    content: ''; width: 16px; height: 16px; border-radius: 50%;
+    background: rgba(91,58,247,0.12);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%235b3af7' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 10px; background-repeat: no-repeat; background-position: center;
+    flex-shrink: 0;
+  }
+  .plan-card.featured .plan-features li::before {
+    background-color: rgba(255,255,255,0.1);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23c4b5fd' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .plan-btn {
+    display: block; text-align: center;
+    padding: 13px; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all .2s;
+  }
+  .plan-btn-outline {
+    border: 1.5px solid rgba(0,0,0,0.15); color: var(--ink);
+  }
+  .plan-btn-outline:hover { border-color: var(--violet); color: var(--violet); }
+  .plan-btn-solid { background: var(--violet); color: white; box-shadow: 0 4px 20px rgba(91,58,247,0.3); }
+  .plan-btn-solid:hover { background: #4c2de0; transform: translateY(-1px); }
+
+  /* ── ROADMAP ── */
+  .roadmap { background: white; }
+  .roadmap-inner { max-width: 900px; margin: 0 auto; }
+  .roadmap-header { text-align: center; margin-bottom: 60px; }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--violet), var(--accent));
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: flex; gap: 40px; margin-bottom: 48px;
+    align-items: flex-start;
+  }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+  .timeline-side { flex: 1; }
+  .timeline-item:nth-child(odd) .timeline-side:last-child { text-align: left; }
+  .timeline-item:nth-child(even) .timeline-side:last-child { text-align: right; }
+  .timeline-dot-wrap {
+    width: 40px; flex-shrink: 0; display: flex; justify-content: center; padding-top: 4px;
+  }
+  .timeline-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--violet); border: 3px solid var(--paper);
+    box-shadow: 0 0 0 3px var(--violet);
+  }
+  .timeline-q {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--violet); margin-bottom: 6px;
+  }
+  .timeline-card {
+    background: var(--paper); border-radius: 16px; padding: 22px 24px;
+    border: 1px solid var(--border);
+  }
+  .timeline-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .timeline-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--ink); color: white;
+    text-align: center; padding: 120px 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(91,58,247,0.25) 0%, transparent 65%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; max-width: 720px; margin: 0 auto; }
+  .cta-section .section-tag { color: var(--violet-light); }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.04em;
+    line-height: 1.05; margin: 16px 0 20px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.5); font-size: 1rem; line-height: 1.7; font-weight: 300; max-width: 480px; margin: 0 auto 44px; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cta-btn-primary {
+    background: var(--violet); color: white;
+    padding: 16px 40px; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    box-shadow: 0 4px 24px rgba(91,58,247,0.4);
+    transition: background .2s, transform .15s;
+  }
+  .cta-btn-primary:hover { background: #4c2de0; transform: translateY(-2px); }
+  .cta-btn-ghost {
+    background: rgba(255,255,255,0.07); color: white;
+    padding: 16px 40px; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: background .2s, transform .15s;
+  }
+  .cta-btn-ghost:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.35);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.82rem;
+  }
+  footer a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: white; }
+  .footer-links { display: flex; gap: 24px; }
+
+  /* ── FOUNDER ── */
+  .founder { background: var(--paper); }
+  .founder-inner { max-width: 1100px; margin: 0 auto; }
+  .founder-grid {
+    display: grid; grid-template-columns: 400px 1fr; gap: 72px;
+    align-items: start; margin-top: 60px;
+  }
+  .founder-card {
+    background: white; border-radius: 28px;
+    overflow: hidden; border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    position: sticky; top: 100px;
+  }
+  .founder-photo {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block; background: #e8e4f0;
+  }
+  .founder-photo-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #c4b5fd 0%, #5b3af7 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .founder-photo-placeholder svg { width: 80px; height: 80px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 1.5; }
+  .founder-card-body { padding: 28px 28px 32px; }
+  .founder-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.35rem; letter-spacing: -0.03em; margin-bottom: 4px;
+  }
+  .founder-title { font-size: 0.82rem; color: var(--violet); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .founder-location { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; font-weight: 300; }
+  .founder-location svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .founder-contacts { display: flex; flex-direction: column; gap: 8px; }
+  .founder-contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.83rem; font-weight: 300; color: var(--muted); }
+  .founder-contact-item svg { width: 14px; height: 14px; stroke: var(--violet); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .founder-contact-item a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .founder-contact-item a:hover { color: var(--violet); }
+
+  .founder-content h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
+  .founder-bio { font-size: 1rem; color: var(--muted); line-height: 1.75; font-weight: 300; margin-bottom: 36px; max-width: 520px; }
+
+  .founder-exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+  .founder-exp-card {
+    background: white; border-radius: 16px; padding: 20px;
+    border: 1px solid var(--border);
+    transition: border-color .2s, transform .2s;
+  }
+  .founder-exp-card:hover { border-color: rgba(91,58,247,0.25); transform: translateY(-3px); }
+  .founder-exp-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(91,58,247,0.08); display: grid; place-items: center; margin-bottom: 12px;
+  }
+  .founder-exp-icon svg { width: 16px; height: 16px; stroke: var(--violet); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .founder-exp-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; letter-spacing: -0.01em; }
+  .founder-exp-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; font-weight: 300; }
+
+  .founder-edu { background: var(--ink); border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+  .founder-edu-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--violet-light); margin-bottom: 12px; }
+  .founder-edu h4 { font-family: 'Syne', sans-serif; font-weight: 700; color: white; font-size: 1rem; margin-bottom: 4px; }
+  .founder-edu p { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+  .founder-projects { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-tag {
+    background: white; border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; color: var(--ink);
+    transition: background .2s, border-color .2s, color .2s;
+    cursor: default;
+  }
+  .project-tag:hover { background: rgba(91,58,247,0.07); border-color: rgba(91,58,247,0.3); color: var(--violet); }
+  .founder-values-list { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .founder-value-row { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 300; color: var(--muted); }
+  .founder-value-row::before {
+    content: ''; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(91,58,247,0.1);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%235b3af7' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 11px; background-repeat: no-repeat; background-position: center;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 120px 24px 60px; }
+    .about-grid, .values-grid, .plans-grid, .services-grid { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid var(--border); }
+    .timeline::before { display: none; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; }
+    .founder-grid { grid-template-columns: 1fr; }
+    .founder-card { position: static; }
+    .founder-exp-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-mark"></span>
+    DX
+  </a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Packages</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#founder">Founder</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Collaborate</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span></span> A New Era of Digitalization</div>
+    <h1>
+      Your Business<br>
+      Deserves a <span class="underline-wrap"><span class="em">Digital</span></span><br>
+      Presence
+    </h1>
+    <p class="hero-sub">DX empowers businesses to build websites, dominate social media, and run AI-driven campaigns — turning visibility into measurable growth.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Let's Collaborate</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">100<span class="violet">%</span></div>
+        <div class="stat-label">Purpose</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">85<span class="violet">K+</span></div>
+        <div class="stat-label">Trust</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">72<span class="violet">K+</span></div>
+        <div class="stat-label">Action</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">110<span class="violet">K+</span></div>
+        <div class="stat-label">Community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-tag">About DX</div>
+      <h2 class="section-title" style="color:white">Built to Grow<br>Every Business</h2>
+      <p class="section-sub" style="margin-bottom:36px">We help companies build websites, social media presence, and AI-driven campaigns — turning visibility into growth. With 4.9B+ social media users globally, businesses investing in digital see 2–3× higher ROI.</p>
+      <div class="about-bullet">
+        <div class="about-bullet-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="about-bullet-text">
+          <h4>Websites & Digital Identity</h4>
+          <p>Professional web design that converts visitors into clients from day one.</p>
+        </div>
+      </div>
+      <div class="about-bullet">
+        <div class="about-bullet-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="about-bullet-text">
+          <h4>AI-Driven Campaigns</h4>
+          <p>Data-backed strategies that can boost conversion rates by 30–50%.</p>
+        </div>
+      </div>
+      <div class="about-bullet">
+        <div class="about-bullet-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="about-bullet-text">
+          <h4>Global Reach</h4>
+          <p>Compete without borders — any age, size, or industry can go digital with DX.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="about-visual">
+        <div class="about-visual-inner">
+          <div class="mini-card"><div class="mini-card-num">78K+</div><div class="mini-card-label">Influence</div></div>
+          <div class="mini-card"><div class="mini-card-num">65K+</div><div class="mini-card-label">Vision</div></div>
+          <div class="mini-card"><div class="mini-card-num">2–3×</div><div class="mini-card-label">Higher ROI</div></div>
+          <div class="mini-card"><div class="mini-card-num">30–50%</div><div class="mini-card-label">Conversion ↑</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 0">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Creative Services<br>Tailored to You</h2>
+      <p class="section-sub" style="margin:16px auto 0">A full suite of digital services — from branding to paid ads — delivered by a team obsessed with results.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Brand Identity</h3>
+        <p>Logos, visual systems, and brand guidelines that make a lasting impression across every touchpoint.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Web Design</h3>
+        <p>Conversion-focused websites that look stunning and perform even better on every device.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Social Media Management</h3>
+        <p>Daily content, engagement, and analytics so your brand stays top-of-feed every single day.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+        <h3>Content Creation</h3>
+        <p>Photography, reels, and written content crafted to stop the scroll and drive real engagement.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Ads Campaign</h3>
+        <p>Precision-targeted paid campaigns on Meta, Google, and beyond — built to maximise ROI.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <h3>PR & Events</h3>
+        <p>Influencer campaigns, press coverage, and event management that put your brand in the spotlight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <div class="values-inner">
+    <div class="values-header reveal">
+      <div>
+        <div class="section-tag">Our Values</div>
+        <h2 class="section-title">How We Work</h2>
+      </div>
+      <p class="section-sub">Every decision at DX is guided by three principles that build trust and drive lasting results.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <h3>Lead with Innovation</h3>
+        <p>Data-backed strategies and AI-powered tools that boost conversion rates by 30–50%. We don't guess — we measure.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">02</div>
+        <h3>Lead with Integrity</h3>
+        <p>Doing the right thing builds trust and sets a strong example. We are transparent, accountable, and honest — always.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">03</div>
+        <h3>Earned Respect</h3>
+        <p>Honesty, fairness, and consistency create lasting influence. We earn our clients' trust through results, not promises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header reveal">
+      <div class="section-tag">Service Packages</div>
+      <h2 class="section-title">Flexible Plans for<br>Every Business</h2>
+      <p class="section-sub">Compared to agencies charging up to PKR 200,000/mo, our packages deliver premium quality at competitive rates — maximising your ROI.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-name">Starter Plan</div>
+        <div class="plan-price">PKR 50K</div>
+        <div class="plan-period">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>12 social media posts</li>
+          <li>Basic content design</li>
+          <li>2 reels</li>
+          <li>1 Influencer campaign</li>
+          <li>Monthly report</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-outline">Get Started</a>
+      </div>
+      <div class="plan-card featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Growth Plan</div>
+        <div class="plan-price" style="color:white">PKR 100K</div>
+        <div class="plan-period">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>20 posts + 4 reels</li>
+          <li>Paid Ads management</li>
+          <li>Professional photoshoot</li>
+          <li>2 Influencer campaigns</li>
+          <li>Monthly strategy meeting</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-solid">Get Started</a>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-name">Premium Plan</div>
+        <div class="plan-price">PKR 200K</div>
+        <div class="plan-period">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Full social media handling</li>
+          <li>Paid Ads optimisation</li>
+          <li>Influencer collaboration</li>
+          <li>Branding consultation</li>
+          <li>Weekly analytics report</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="roadmap-inner">
+    <div class="roadmap-header reveal">
+      <div class="section-tag">Implementation Plan</div>
+      <h2 class="section-title">Our Year-One<br>Growth Roadmap</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-side">
+          <div class="timeline-q">Q1</div>
+          <div class="timeline-card">
+            <h4>Foundation & SEO</h4>
+            <p>Build brand presence, launch SEO strategy, and drive early organic social media engagement.</p>
+          </div>
+        </div>
+        <div class="timeline-dot-wrap"><div class="timeline-dot"></div></div>
+        <div class="timeline-side"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-side"></div>
+        <div class="timeline-dot-wrap"><div class="timeline-dot"></div></div>
+        <div class="timeline-side">
+          <div class="timeline-q">Q2</div>
+          <div class="timeline-card">
+            <h4>Promotions & Influencers</h4>
+            <p>Launch discount promotion campaigns and activate influencer marketing partnerships to expand reach.</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-side">
+          <div class="timeline-q">Q3</div>
+          <div class="timeline-card">
+            <h4>Content & Education</h4>
+            <p>Launch educational content series and original creative campaigns to deepen audience trust and authority.</p>
+          </div>
+        </div>
+        <div class="timeline-dot-wrap"><div class="timeline-dot"></div></div>
+        <div class="timeline-side"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-side"></div>
+        <div class="timeline-dot-wrap"><div class="timeline-dot"></div></div>
+        <div class="timeline-side">
+          <div class="timeline-q">Q4</div>
+          <div class="timeline-card">
+            <h4>Analysis & Scale</h4>
+            <p>Deep-dive results analysis and strategy refinement to prepare for Year 2 expansion and sub-brand launches.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="founder-inner">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 0">
+      <div class="section-tag">Meet the Founder</div>
+      <h2 class="section-title">The Vision Behind DX</h2>
+      <p class="section-sub" style="margin:16px auto 0">A results-driven leader with 6+ years of experience turning ambitious ideas into real-world impact.</p>
+    </div>
+    <div class="founder-grid">
+      <!-- LEFT: Founder Card -->
+      <div class="founder-card reveal">
+        <div class="founder-photo-placeholder">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="founder-card-body">
+          <div class="founder-name">Abdullah Danyal Sahi</div>
+          <div class="founder-title">Founder & Business Development Head, DX</div>
+          <div class="founder-location">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Islamabad, Pakistan
+          </div>
+          <div class="founder-contacts">
+            <div class="founder-contact-item">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.38 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.55a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:03341607860">0334 1607860</a>
+            </div>
+            <div class="founder-contact-item">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:digitial.x.int@gmail.com">digitial.x.int@gmail.com</a>
+            </div>
+            <div class="founder-contact-item">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <a href="https://instagram.com/ch.danya.sahi" target="_blank">@ch.danya.sahi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Details -->
+      <div class="founder-content reveal">
+        <h2>Sales, Marketing &<br>Event Strategy Pro</h2>
+        <p class="founder-bio">Results-oriented professional with 6+ years of experience across NGOs, public sector institutions, and large-scale events. Strong background in sales growth, marketing strategy, community engagement, and cross-functional teamwork — now channelling all of it into building DX.</p>
+
+        <div class="founder-edu">
+          <div class="founder-edu-label">Education</div>
+          <h4>Bachelor's Degree in Strategic Studies</h4>
+          <p>National Defence University (NDU), Islamabad</p>
+        </div>
+
+        <div class="founder-exp-grid">
+          <div class="founder-exp-card">
+            <div class="founder-exp-icon"><svg viewBox="0 0 24 24"><path d="M15 10l-4 4-2-2"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div>
+            <h4>Media & Marketing Head</h4>
+            <p>Led media and marketing operations across multiple production houses.</p>
+          </div>
+          <div class="founder-exp-card">
+            <div class="founder-exp-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <h4>Event Manager</h4>
+            <p>Corporate, cultural & youth events — including Eclipse, Vibefest, Soundwaves, and Gandhara Cultural Festival.</p>
+          </div>
+          <div class="founder-exp-card">
+            <div class="founder-exp-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h4>Donation Head</h4>
+            <p>Served as Donation Head at Akhuwat Pakistan, one of the country's largest NGOs.</p>
+          </div>
+          <div class="founder-exp-card">
+            <div class="founder-exp-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <h4>Sales & Marketing Partner</h4>
+            <p>Currently driving sales & marketing at Lakeshore City. Conferences via Monrak Media.</p>
+          </div>
+        </div>
+
+        <div class="section-tag" style="margin-bottom:14px">Key Projects & Initiatives</div>
+        <div class="founder-projects">
+          <span class="project-tag">Sharif Library</span>
+          <span class="project-tag">Youth Corner of Pakistan</span>
+          <span class="project-tag">Music Festivals</span>
+          <span class="project-tag">Ticketstan.pk</span>
+          <span class="project-tag">DPMUN I</span>
+          <span class="project-tag">Vibefest</span>
+          <span class="project-tag">Eclipse Exclusive</span>
+          <span class="project-tag">Diplomatic Pakistan</span>
+          <span class="project-tag">Growing Women</span>
+          <span class="project-tag">Dream Pakistan</span>
+          <span class="project-tag">Act of Kindness</span>
+        </div>
+
+        <div class="founder-values-list">
+          <div class="founder-value-row">Converts ideas into structured, measurable outcomes</div>
+          <div class="founder-value-row">Maintains integrity, transparency, and accountability</div>
+          <div class="founder-value-row">Drives revenue growth through strategy and relationships</div>
+          <div class="founder-value-row">Contributes beyond assigned roles with strong ownership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <div class="section-tag">Ready to Begin?</div>
+    <h2>Let's Build Your<br>Digital Empire</h2>
+    <p>Now is the perfect time to invest in your brand's future. Together, we'll design impactful campaigns, dominate your niche, and create sustainable growth.</p>
+    <div class="cta-actions">
+      <a href="tel:03341607860" class="cta-btn-primary">📞 0334 1607860</a>
+      <a href="mailto:digitial.x.int@gmail.com" class="cta-btn-ghost">✉ digitial.x.int@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 DX Digital Agency. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--violet)' : '';
+    });
+  });
+</script>
+</body>
+</html>
